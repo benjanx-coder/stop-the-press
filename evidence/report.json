@@ -1,0 +1,170 @@
+{
+  "checks": {
+    "pressorder": {
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_3e4b36defede43a9a5711a62",
+        "byteSha256": "d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56",
+        "stateRoot": "sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-d38659e22c2a79ace934842507d1c4a4d0f76fab304e4a928c95143e22eaf3a2",
+        "pack": {
+          "byteSha256": "d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56",
+          "stateRoot": "sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142"
+        }
+      }
+    },
+    "dispatchslip": {
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_901317fd4f49481ba1e167d0",
+        "byteSha256": "d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56",
+        "stateRoot": "sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-9a58d10437005193c6ab9dac40bf40604b504f8ae7a18e85c0ca3769ec009d30",
+        "pack": {
+          "byteSha256": "d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56",
+          "stateRoot": "sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142"
+        }
+      }
+    },
+    "plateproof": {
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_18d28cca3a39485397449192",
+        "byteSha256": "d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56",
+        "stateRoot": "sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-7de6b2579810c6d6dcc94ecba6e34307926bb41051ed7eb31e2a531e8e03fd17",
+        "pack": {
+          "byteSha256": "d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56",
+          "stateRoot": "sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142"
+        }
+      }
+    },
+    "routehistory": {
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_9d5781c69b8b4eeeab2d8bb6",
+        "byteSha256": "d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56",
+        "stateRoot": "sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-a16e085c4ab990502504061b404dd0a6b099b27f655794ee64d2d9b10e3bd2f9",
+        "pack": {
+          "byteSha256": "d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56",
+          "stateRoot": "sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142"
+        }
+      }
+    },
+    "laterscan": {
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_28807947b16a4c22b3eb0fce",
+        "byteSha256": "d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56",
+        "stateRoot": "sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-0647fdf3ae232ae22bd98a703354bb587e87f5095a2407ec322317000429e413",
+        "pack": {
+          "byteSha256": "d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56",
+          "stateRoot": "sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142"
+        }
+      }
+    }
+  },
+  "objects": {
+    "pressorder": "sha256-f3c2d0adcf3e76bcd644964fca1e78ab7fc014c5a796caf17cf7836806a0402f",
+    "dispatchslip": "sha256-dedb10395e0dad0e1afaf35c8db134c2ebd55bf57103708b92297104d0d52697",
+    "plateproof": "sha256-ba9ff43700bbfefa22bfdf6829005c632b29d33f34b26e30f27e3d18a7a600f5",
+    "routehistory": "sha256-6be8872540a6dc26361d79e595d3034d83bf46293f4cbd9023c6cb0e197b08bb",
+    "laterscan": "sha256-618db47c42a546f42e45ab9d09ed47b176eb3644f43d6b977abb22b32b1045b5"
+  },
+  "result": {
+    "batches": [
+      {
+        "tray": "A",
+        "count": 180,
+        "plate": "I",
+        "url": "https://post.test/r7",
+        "utc": "2026-09-13T22:59:59.000Z",
+        "destination": "Old Mill",
+        "verdict": "wrong"
+      },
+      {
+        "tray": "B",
+        "count": 120,
+        "plate": "I",
+        "url": "https://post.test/r7",
+        "utc": "2026-09-13T23:00:00.000Z",
+        "destination": "Glasshouse",
+        "verdict": "correct"
+      },
+      {
+        "tray": "C",
+        "count": 80,
+        "plate": "II",
+        "url": "https://post.test/r1",
+        "utc": "2026-09-13T23:00:00.000Z",
+        "destination": null,
+        "verdict": "unknown"
+      },
+      {
+        "tray": "D",
+        "count": 120,
+        "plate": "II",
+        "url": "https://post.test/r1",
+        "utc": "2026-09-13T23:05:00.000Z",
+        "destination": "Glasshouse",
+        "verdict": "correct"
+      }
+    ],
+    "counts": {
+      "correct": 240,
+      "wrong": 180,
+      "unknown": 80
+    },
+    "wrongRange": [
+      180,
+      260
+    ]
+  }
+}

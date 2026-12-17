@@ -1,0 +1,3 @@
+# plateproof | Plate proofs • final impression
+Printer archive. Each seven-digit hex row encodes 25 modules with the left edge in bit 24. Ink is 1. Decode offline.
+DATA {"id":"plateproof","plates":{"I":["1fd857f","1052041","1754e5d","174d85d","175615d","1040841","1fd557f","0005e00","13f4297","13bc23e","0842b19","08ba40f","0768f41","15a1792","1dfc75f","11a9cad","16673f6","001a316","1fd1d51","105ab11","1756bf3","17558c3","174a91f","104f877","1fdbbc9"],"II":["1fc157f","1059c41","175875d","175585d","174355d","104c941","1fd557f","001d200","1055bce","0e9423e","18ce38b","00a5589","0ec6f41","1f3dba2","1064e7b","128dcad","15d57f4","001c310","1fc1d51","104e711","174a3f7","174d8c3","1744d8d","10459f1","1fdfbc9"]}}

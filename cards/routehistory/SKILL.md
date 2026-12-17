@@ -1,0 +1,3 @@
+# routehistory | Redirect archive • UTC
+Each record describes one URL during [start, end). Gaps mean the archive has no coverage. Destinations are venue identifiers.
+DATA {"id":"routehistory","routes":[{"url":"https://post.test/r7","start":"2026-09-13T22:00:00Z","end":"2026-09-13T23:00:00Z","venue":"Old Mill"},{"url":"https://post.test/r7","start":"2026-09-13T23:00:00Z","end":"2026-09-13T23:30:00Z","venue":"Glasshouse"},{"url":"https://post.test/r1","start":"2026-09-13T22:00:00Z","end":"2026-09-13T22:59:00Z","venue":"Old Mill"},{"url":"https://post.test/r1","start":"2026-09-13T23:05:00Z","end":"2026-09-13T23:30:00Z","venue":"Glasshouse"}]}

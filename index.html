@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stop the Press • The Glasshouse Wedding</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1f342e;background:#f8f1dc;font:17px Georgia,serif}main{max-width:1080px;margin:auto;padding:22px}header,footer,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header,footer,h3,.mono,button,summary{font:700 13px/1.45 'Courier New',monospace;letter-spacing:.04em}header,footer,h3{text-transform:uppercase}header{border-top:5px solid;border-bottom:1px solid;padding:9px 0}h1{font:900 clamp(49px,9.7vw,110px)/.96 Georgia;letter-spacing:-.073em;margin:15px 0 0}em{color:#bd4025}p{line-height:1.45;margin:10px 0}h3{border-bottom:2px solid;margin:0 0 12px;padding-bottom:6px}article{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;margin:25px 0}button{font-size:14px;color:inherit;cursor:pointer;background:none;padding:10px;border:1px solid;border-radius:3px}button[aria-pressed=true],.primary{background:#1f342e;color:#fffbeb}button:focus-visible,summary:focus-visible{outline:3px solid #ce4917;outline-offset:3px}button:hover{box-shadow:0 2px 0 #d96643}button:disabled{opacity:.5;cursor:default}section{min-width:0}.invite{position:relative;background:#ffd0bb;border:1px solid;padding:24px 14px;margin:16px auto 24px;box-shadow:inset 0 0 0 6px #ffd0bb,inset 0 0 0 7px #9e422a,5px 6px 0 #263930;transform:rotate(-1.8deg);text-align:center;color:#792410;max-width:358px}.names{font-size:44px;letter-spacing:-.05em;font-style:italic}.invite canvas{width:100px;height:100px;image-rendering:pixelated;display:block;margin:12px auto 0}.tab{display:flex;gap:7px;justify-content:center}.timeline{border-left:2px dotted;margin:17px 0 12px 7px;padding-left:13px}.timeline p{font:15px/1.3 'Courier New',monospace}.batch{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #747a65;padding:16px 0;flex-wrap:wrap}.batch strong{display:block;font-size:22px}.batch div:last-child{display:flex;gap:4px}.batch button{padding:9px 7px}aside{margin:16px 0;background:#f2e3bd;padding:13px;border-left:4px solid #bf492a}summary{cursor:pointer}details{padding:10px 0;overflow-wrap:anywhere}footer{border-top:3px double;padding-top:12px}#score{font-size:20px}.note{font-size:15px}.answer{width:100%;font-size:15px;font-style:italic}.bad{color:#a43118}a{color:inherit}label{display:block}#utc{accent-color:#17392e}#evidence p{font:13px/1.3 monospace}output{display:block}button.primary{margin-top:18px;padding:14px 19px}
+@media(max-width:780px){article{grid-template-columns:1fr;gap:22px}main{padding:15px}.names{font-size:38px}.batch div:last-child{flex:1;justify-content:flex-end}.batch button{flex:1}header{font-size:11px}.invite{margin-top:22px}}
+</style>
+<main>
+<header><span>✳ North Street Letterpress</span><span>Job 052 &nbsp; / &nbsp; 14 Sep 2026</span></header>
+<h1>Stop <em>the</em> Press</h1>
+<p style="font-size:21px">Five hundred wedding invitations went out yesterday. Both QR codes work today.<br>Which trays pointed to the right venue <i>at dispatch</i>?</p>
+<article>
+<section><h3>01 / Inspect the printing plates</h3>
+<div class="invite"><div class="mono">✣ &nbsp; YOU ARE INVITED &nbsp; ✣</div><div class="names">Juno &amp; Kit</div><span>at the Glasshouse</span><canvas width="198" height="198" aria-label="Fictional offline QR plate"></canvas><p id="slug" class="mono"></p></div>
+<div class="tab"><button id="one">Plate I</button><button id="two">Plate II</button></div>
+<p class="note">These are real QR patterns for fictional addresses. Read the printed URL here. No phone required.</p>
+<h3 style="margin-top:22px">02 / Check the redirect log</h3>
+<div class="timeline" id="log"></div>
+<p class="note">13 Sep, UTC. A change applies at its exact start. The end is excluded. A gap leaves the destination unknown.</p>
+<aside><b>15 September · Late retest</b><br>Both codes now open the Glasshouse page. Can that prove where they led yesterday?</aside></section>
+<section><h3>03 / Sort the dispatch trays</h3>
+<div class="flex"><span class="mono" id="day"></span><label class="mono"><input type="checkbox" id="utc"> Convert to UTC</label></div>
+<div id="trays"></div>
+<div class="flex"><button id="check" class="primary" disabled>Check my verdict</button><button id="reset">Start over</button></div>
+<p id="score" role="status">Pick a verdict for each tray.</p>
+<div id="after" hidden><p id="why"></p><button id="shift">What if A left one second later?</button><p id="change" aria-live="polite"></p></div>
+<details><summary>Open the five receipt references</summary><div id="evidence"></div><p class="note">This offline page displays the saved evidence. Run npm run replay to verify the bundles and decode the plate data independently.</p></details>
+</section></article>
+<footer><span>Fictional records · Apache 2.0</span><span>Wattle Desk / Knolo 03</span></footer>
+</main>
+<script>
+const snapshot={"report":{"checks":{"pressorder":{"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_3e4b36defede43a9a5711a62","byteSha256":"d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56","stateRoot":"sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-d38659e22c2a79ace934842507d1c4a4d0f76fab304e4a928c95143e22eaf3a2","pack":{"byteSha256":"d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56","stateRoot":"sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142"}}},"dispatchslip":{"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_901317fd4f49481ba1e167d0","byteSha256":"d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56","stateRoot":"sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-9a58d10437005193c6ab9dac40bf40604b504f8ae7a18e85c0ca3769ec009d30","pack":{"byteSha256":"d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56","stateRoot":"sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142"}}},"plateproof":{"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_18d28cca3a39485397449192","byteSha256":"d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56","stateRoot":"sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-7de6b2579810c6d6dcc94ecba6e34307926bb41051ed7eb31e2a531e8e03fd17","pack":{"byteSha256":"d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56","stateRoot":"sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142"}}},"routehistory":{"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_9d5781c69b8b4eeeab2d8bb6","byteSha256":"d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56","stateRoot":"sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-a16e085c4ab990502504061b404dd0a6b099b27f655794ee64d2d9b10e3bd2f9","pack":{"byteSha256":"d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56","stateRoot":"sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142"}}},"laterscan":{"verify":{"ok":true,"version":"knolo-receipt-bundle-v1","type":"openclaw-knolo-query-v1","receiptId":"qr_28807947b16a4c22b3eb0fce","byteSha256":"d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56","stateRoot":"sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142","principal":"box:reader","redactedCaller":false,"integrity":"record-and-replay","decision":"allow"},"cite":{"version":"knolo-verified-answer-v1","bundleSha256":"sha256-0647fdf3ae232ae22bd98a703354bb587e87f5095a2407ec322317000429e413","pack":{"byteSha256":"d89e8378d5ddc21253ac0d132411a1b4bd70898919339ac7b66960c0f8657a56","stateRoot":"sha256-b0d7ef52c068ca346fecf864e57c8fd6905ca0cdaf13401a40a899111aff2142"}}}},"objects":{"pressorder":"sha256-f3c2d0adcf3e76bcd644964fca1e78ab7fc014c5a796caf17cf7836806a0402f","dispatchslip":"sha256-dedb10395e0dad0e1afaf35c8db134c2ebd55bf57103708b92297104d0d52697","plateproof":"sha256-ba9ff43700bbfefa22bfdf6829005c632b29d33f34b26e30f27e3d18a7a600f5","routehistory":"sha256-6be8872540a6dc26361d79e595d3034d83bf46293f4cbd9023c6cb0e197b08bb","laterscan":"sha256-618db47c42a546f42e45ab9d09ed47b176eb3644f43d6b977abb22b32b1045b5"},"result":{"batches":[{"tray":"A","count":180,"plate":"I","url":"https://post.test/r7","utc":"2026-09-13T22:59:59.000Z","destination":"Old Mill","verdict":"wrong"},{"tray":"B","count":120,"plate":"I","url":"https://post.test/r7","utc":"2026-09-13T23:00:00.000Z","destination":"Glasshouse","verdict":"correct"},{"tray":"C","count":80,"plate":"II","url":"https://post.test/r1","utc":"2026-09-13T23:00:00.000Z","destination":null,"verdict":"unknown"},{"tray":"D","count":120,"plate":"II","url":"https://post.test/r1","utc":"2026-09-13T23:05:00.000Z","destination":"Glasshouse","verdict":"correct"}],"counts":{"correct":240,"wrong":180,"unknown":80},"wrongRange":[180,260]}},"trays":[{"tray":"A","count":180,"plate":"I","at":"2026-09-14T09:59:59+11:00"},{"tray":"B","count":120,"plate":"I","at":"2026-09-14T10:00:00+11:00"},{"tray":"C","count":80,"plate":"II","at":"2026-09-14T10:00:00+11:00"},{"tray":"D","count":120,"plate":"II","at":"2026-09-14T10:05:00+11:00"}],"routes":[{"url":"https://post.test/r7","start":"2026-09-13T22:00:00Z","end":"2026-09-13T23:00:00Z","venue":"Old Mill"},{"url":"https://post.test/r7","start":"2026-09-13T23:00:00Z","end":"2026-09-13T23:30:00Z","venue":"Glasshouse"},{"url":"https://post.test/r1","start":"2026-09-13T22:00:00Z","end":"2026-09-13T22:59:00Z","venue":"Old Mill"},{"url":"https://post.test/r1","start":"2026-09-13T23:05:00Z","end":"2026-09-13T23:30:00Z","venue":"Glasshouse"}],"plates":{"I":["1fd857f","1052041","1754e5d","174d85d","175615d","1040841","1fd557f","0005e00","13f4297","13bc23e","0842b19","08ba40f","0768f41","15a1792","1dfc75f","11a9cad","16673f6","001a316","1fd1d51","105ab11","1756bf3","17558c3","174a91f","104f877","1fdbbc9"],"II":["1fc157f","1059c41","175875d","175585d","174355d","104c941","1fd557f","001d200","1055bce","0e9423e","18ce38b","00a5589","0ec6f41","1f3dba2","1064e7b","128dcad","15d57f4","001c310","1fc1d51","104e711","174a3f7","174d8c3","1744d8d","10459f1","1fdfbc9"]}};
+const {report,trays,routes,plates}=snapshot;
+const $=s=>document.querySelector(s);
+const ref=report.result.batches,choices={};
+function plate(id){
+ const url=ref.find(b=>b.plate===id).url;
+ const ctx=$('canvas').getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,198,198);ctx.fillStyle='black';
+ plates[id].forEach((hex,y)=>[...parseInt(hex,16).toString(2).padStart(25,'0')].forEach((s,x)=>{if(s==='1')ctx.fillRect((4+x)*6,(4+y)*6,6,6)}));
+ $('#slug').textContent=url;$('#one').setAttribute('aria-pressed',id==='I');$('#two').setAttribute('aria-pressed',id==='II');
+ $('#log').replaceChildren(...routes.filter(r=>r.url===url).map(r=>{
+ const p=document.createElement('p');p.textContent=r.start.slice(11,19)+' – '+r.end.slice(11,19)+' → '+r.venue;return p}));
+}
+$('#one').onclick=()=>plate('I');$('#two').onclick=()=>plate('II');plate('I');
+function clocks(){
+ const utc=$('#utc').checked;
+ $('#day').textContent=utc?'13 Sep · UTC':'14 Sep · UTC+11';
+ trays.forEach((b,i)=>$('#time'+i).textContent=(utc?new Date(b.at).toISOString():b.at).slice(11,19)+' · Plate '+b.plate)
+}
+function clearReview(){
+ document.querySelectorAll('.answer').forEach(p=>p.remove());$('#score').textContent=Object.keys(choices).length+' of 4 trays sorted.';$('#after').hidden=true;$('#change').textContent='';$('#check').disabled=Object.keys(choices).length!==4;
+}
+for(const [i,b] of trays.entries()){
+ const row=document.createElement('div');row.className='batch';row.id='batch'+i;
+ row.innerHTML='<div><strong>'+b.tray+' · '+b.count+' cards</strong><span class="mono" id="time'+i+'"></span></div><div role="group" aria-label="Tray '+b.tray+'"></div>';
+ const group=row.lastChild;
+ for(const v of ['Correct','Wrong','Unknown']){
+ const btn=document.createElement('button');btn.textContent=v;btn.setAttribute('aria-pressed',false);
+ btn.onclick=()=>{for(const s of group.children)s.setAttribute('aria-pressed',s===btn);choices[b.tray]=v.toLowerCase();clearReview()};group.append(btn)}
+ $('#trays').append(row)
+}
+$('#utc').onchange=clocks;clocks();
+$('#check').onclick=()=>{
+ clearReview();let n=0;
+ for(const [i,b] of ref.entries()){
+ const ok=b.verdict===choices[b.tray];n+=Number(ok);
+ const ans=document.createElement('div');ans.className='answer'+(ok?'':' bad');
+ ans.textContent=(ok?'✓ ':'Try again · ')+b.utc.slice(11,19)+' UTC, '+b.url.slice(-2)+' → '+(b.destination??'log gap');$('#batch'+i).append(ans)
+ }
+ $('#score').textContent=n+' of 4 right. '+(n===4?'240 correct · 180 wrong · 80 unknown.':'Use the matching plate and UTC time for each tray.');
+ if(n===4){$('#after').hidden=false;$('#why').textContent='Between 180 and 260 cards could have been misdirected at dispatch. The missing six minutes on plate II prevent an exact count. Nothing here proves that a guest actually scanned a card.'}
+};
+$('#shift').onclick=()=>{$('#change').textContent='A would land exactly on the switch, alongside B. That makes 420 correct, zero confirmed wrong and 80 still unknown.'};
+$('#reset').onclick=()=>{for(const k of Object.keys(choices))delete choices[k];document.querySelectorAll('.batch button').forEach(b=>b.setAttribute('aria-pressed',false));$('#utc').checked=false;clocks();plate('I');clearReview()};
+for(const [id,entry] of Object.entries(report.checks)){
+ const p=document.createElement('p');p.textContent=id+' · '+entry.verify.receiptId+' · '+entry.cite.bundleSha256;$('#evidence').append(p)
+}
+</script></html>
